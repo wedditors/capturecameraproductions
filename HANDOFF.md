@@ -19,7 +19,7 @@ A single-page site for Capture Camera Productions, a video studio in Delhi. It s
 | What | Where |
 | --- | --- |
 | Live site | https://punctual-green-hummingbird-25.hostingersite.com/ (Hostinger, static files) |
-| Source code | GitHub `wedditors/capturecameraproductions`. Newest code: branch `main` |
+| Source code | GitHub `wedditors/capturecameraproductions`. Newest code: branch `main`, or an open pull request if there is one |
 | This file | Repository root, and on Hostinger next to `public_html` (not public) |
 | Old GitHub Pages copy | https://wedditors.github.io/capturecameraproductions/ Rebuilt on every push to `main`. Not the site we show clients |
 | capturecamera.com | Still the old Wix site. DNS is at Wix, email is on Google |

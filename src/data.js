@@ -2,6 +2,9 @@
 // To add one: put its 800x450 poster in public/media/poster/<id>.webp and add a line here.
 export const CATEGORIES = ['Commercials', '3D animation', 'Corporate and events', 'Resorts and real estate', 'E-commerce'];
 
+// The films behind the star: a small mix that turns with the scroll. Any id from the list below.
+const PICKS = [['U1UMn5SKw34', 'Gym'], ['MX1htcFoDxQ', '3D animation'], ['JzofaBXv6Ug', 'Travel'], ['39hZOX_gBDY', 'Colour grading'], ['opje4LjHc-0', 'Gym']];
+
 export const FILMS = [
   ['MX1htcFoDxQ', 'Kora Strom Headphones', 1],
   ['U1UMn5SKw34', 'Fitness Nation', 0],
@@ -33,3 +36,5 @@ export const FILMS = [
   ['-GqvovbAjts', 'Fitness Talk 2', 2],
   ['l7MNiGOkHeQ', 'Défi: Application of Knowledge', 2],
 ].map(([id, title, cat]) => ({ id, title, cat, poster: `./media/poster/${id}.webp` }));
+
+export const FEATURED = PICKS.map(([id, label]) => ({ ...FILMS.find((f) => f.id === id), label }));

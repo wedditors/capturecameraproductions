@@ -4,6 +4,7 @@ import { createLayers } from './layers.js';
 import { createGrade } from './grade.js';
 import { createWork } from './work.js';
 import { createForm } from './form.js';
+import { createChat } from './chat.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -20,11 +21,41 @@ video.src = phone ? './media/reel-sm.mp4' : './media/reel.mp4';
 
 const lenis = still ? null : new Lenis({ lerp: 0.11, anchors: { offset: 0 } });
 
-createForm();
+const enquiry = createForm();
+const goTo = (to, then) => {
+  const el = typeof to === 'string' ? $(to) : to;
+  const top = el.getBoundingClientRect().top + scrollY - (to === '#work' ? 0 : 90);
+  if (lenis) return lenis.scrollTo(top, { duration: 1.6, onComplete: then });
+  scrollTo({ top });
+  then?.();
+};
+const chat = createChat({ still, goTo, form: enquiry });
 createGrade($('.wipe'), still);
 const layersEl = $('.layers'), layers = createLayers(layersEl, still);
 const contactEl = $('.contact');
 const workEl = $('.work'), work = createWork(workEl, still);
+
+// Everything below the opening arrives with a movement of its own.
+if (!still) {
+  const parts = '.fit:not(.hero h1), .crafts li, .wipe, .grade-note, .tabs, .drum, .now, .shoot-text p, .shoot-text .btn, .contact-aside li, .contact-note, #enquiry-form, .foot-mail, .social li';
+  const enter = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } }), { rootMargin: '0px 0px -2% 0px' });
+  document.querySelectorAll(parts).forEach((el) => {
+    el.classList.add('enter');
+    if (el.matches('li')) el.style.setProperty('--n', [...el.parentNode.children].indexOf(el));
+    enter.observe(el);
+  });
+}
+
+const shootEl = $('.shoot');
+let lens = null;
+new IntersectionObserver((es, o) => {
+  if (!es[0].isIntersecting) return;
+  o.disconnect();
+  document.fonts.ready.then(() => import('./lens.js')).then(({ createLens }) => {
+    lens = createLens({ canvas: $('.lens-gl'), video });
+    shootEl.classList.toggle('lens-on', !!lens);
+  }).catch(() => {});
+}, { rootMargin: '900px' }).observe(shootEl);
 
 let stage = null;
 import('./stage.js').then(({ createStage }) => {
@@ -81,7 +112,9 @@ function frame(now) {
     if (stage && (!still || stage.dirty)) stage.render(p, dt, still);
     lastP = p;
   } else {
-    setVideo(false);
+    // The showreel also plays inside the lens further down.
+    const sh = shootEl.getBoundingClientRect();
+    setVideo(!still && !!lens && sh.top < innerHeight && sh.bottom > 0);
     if (wantSound) setSound(false);
   }
 
@@ -90,19 +123,24 @@ function frame(now) {
   const wr = workEl.getBoundingClientRect();
   if (wr.top < innerHeight && wr.bottom > 0) work.update();
 
+  const hr = shootEl.getBoundingClientRect(), seen = hr.top < innerHeight && hr.bottom > 0;
+  if (lens && seen && (!still || lens.dirty)) lens.render(still ? 0.42 : clamp((innerHeight * 0.55 - hr.top) / (hr.height - innerHeight * 0.45)));
+
   let tone = 'light';
   for (const s of toned) { const r = s.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) tone = s.dataset.tone; }
   if (sr.bottom > 40 && p > (stage ? 0.71 : 0.94)) tone = 'dark';
   if (header.dataset.tone !== tone) header.dataset.tone = tone;
   // What the menu is sitting on decides its backing.
-  const onForm = contactEl.getBoundingClientRect().top < 40;
-  const over = tone === 'dark' && sr.bottom <= 40 && !(onForm && innerWidth > 860) ? 'dark' : onForm ? 'contact' : sr.bottom > 40 ? (p < 0.12 ? 'stage' : 'none') : tone === 'light' ? 'suite' : 'none';
+  const formTop = contactEl.getBoundingClientRect().top, onForm = formTop < 40;
+  chat.place(scrollY > innerHeight * 0.45 && formTop > innerHeight * 0.5);
+  const over = tone === 'dark' && sr.bottom <= 40 && !(onForm && innerWidth > 860) ? 'dark' : onForm ? 'contact' : sr.bottom > 40 ? (p < 0.12 ? 'stage' : 'none') : 'none';
   if (header.dataset.over !== over) header.dataset.over = over;
 }
 
 function measure() {
   fitAll();
   stage?.resize();
+  lens?.resize();
   work.layout();
 }
 let w0 = innerWidth, h0 = innerHeight, timer;

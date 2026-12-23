@@ -5,6 +5,7 @@
 <title>Capture Camera Productions | Video editing and post-production</title>
 <meta name="description" content="Post-production studio for commercials, brand films, events, resorts and 3D product videos. Editing, colour, sound, graphics and 3D animation, with a crew to shoot it when you need one.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="theme-color" content="#dfe3e2">
 <link rel="canonical" href="https://www.capturecamera.com/">
 <meta property="og:type" content="website">
@@ -50,7 +51,7 @@
           <p>Capture Camera is a post-production studio. We cut, grade, mix and animate films for brands, and we can shoot them too.</p>
           <div class="row">
             <a class="btn" href="#contact">Start a project</a>
-            <a class="link" href="#work">See the work</a>
+            <a class="link" href="#work">See the work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -71,7 +72,7 @@
     </div>
   </section>
 
-  <section class="layers" id="services" data-tone="light">
+  <section class="layers" id="services" data-tone="dark">
     <div class="layers-pin">
       <div class="layers-text">
         <h2 class="fit" data-fit><span class="line">What goes into</span><span class="line">a finished frame</span></h2>
@@ -95,7 +96,7 @@
     </div>
   </section>
 
-  <section class="grade" data-tone="light">
+  <section class="grade" data-tone="dark">
     <h2 class="fit" data-fit><span class="line">Drag the line</span><span class="line">to grade the shot</span></h2>
     <div class="wipe" style="--x:50%">
       <canvas width="1280" height="720" role="img" aria-label="Interview footage, graded on the left of the line and ungraded on the right"></canvas>
@@ -106,6 +107,7 @@
   </section>
 
   <section class="work" id="work" data-tone="dark">
+   <div class="work-pin">
     <div class="work-head">
       <h2 class="fit" data-fit><span class="line">Spin through</span><span class="line">the work</span></h2>
       <div class="tabs" role="group" aria-label="Filter films by category"></div>
@@ -119,15 +121,19 @@
       <button class="round" type="button" data-spin="1" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       <button class="btn btn-light now-watch" type="button">Watch this film</button>
     </div>
+   </div>
   </section>
 
   <section class="shoot" id="shoot" data-tone="dark">
-    <img src="./media/projector.webp" alt="A film projector throwing light across a dark room" loading="lazy">
+   <div class="shoot-pin">
+    <picture><source media="(max-aspect-ratio: 85/100)" srcset="./media/lens-tall.webp"><img class="lens-still" src="./media/lens.webp" alt="" loading="lazy"></picture>
+    <canvas class="lens-gl" role="img" aria-label="A cinema lens. Its iris opens onto our footage as you scroll."></canvas>
     <div class="shoot-text">
       <h2 class="fit" data-fit><span class="line">Not filmed yet?</span><span class="line">We shoot too</span></h2>
       <p>Our crew films commercials, promos, interviews, documentaries, music videos, products, fashion, resorts and events. The same studio then takes the footage into the edit, so nothing gets lost in the handover.</p>
       <a class="btn btn-light" href="#contact" data-need="Shoot and edit">Plan a shoot</a>
     </div>
+   </div>
   </section>
 
   <section class="contact" id="contact">
@@ -256,9 +262,35 @@
   </section>
 </main>
 
-<footer data-tone="light">
-  <p>© 2026 Capture Camera Productions</p>
-  <p><a href="https://instagram.com/thecapturecamera" rel="noopener" target="_blank">Instagram</a> <a href="https://www.facebook.com/capturecameraofficial" rel="noopener" target="_blank">Facebook</a> <a href="mailto:contact@capturecamera.com">contact@capturecamera.com</a></p>
+<aside class="chat is-away" aria-label="Quick answers">
+  <button class="chat-open" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></svg><span>Ask a question</span></button>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Quick answers" tabindex="-1" inert>
+    <div class="chat-top"><p>Quick answers</p><button class="chat-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="chat-scroll" data-lenis-prevent>
+      <div class="chat-log" role="log" aria-live="polite"></div>
+      <div class="chat-picks"></div>
+    </div>
+    <form class="chat-write" autocomplete="off">
+      <input name="question" maxlength="300" placeholder="Type a question" aria-label="Type a question" enterkeyhint="send">
+      <button class="round round-solid" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</aside>
+
+<footer class="foot" data-tone="dark">
+  <div class="foot-top">
+    <a class="foot-mail" href="mailto:contact@capturecamera.com">contact@capturecamera.com</a>
+    <ul class="social">
+      <li><a href="https://instagram.com/thecapturecamera" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><circle class="solid" cx="16.6" cy="7.4" r="1.1"/></svg></a></li>
+      <li><a href="https://www.facebook.com/capturecameraofficial" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M13.7 21v-7.6h2.6l.45-3.1H13.7V8.4c0-.9.35-1.6 1.7-1.6h1.5V4.1C16.5 4 15.6 3.9 14.700 3.900c-2.500 0-4.150 1.500-4.150 4.200v2.200H7.800v3.100h2.750V21z"/></svg></a></li>
+      <li><a href="mailto:contact@capturecamera.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.200"/><path d="m4.200 7.200 7.800 6 7.800-6"/></svg></a></li>
+    </ul>
+  </div>
+  <p class="foot-mark fit" data-fit aria-hidden="true"><span class="line">Capture Camera<span class="foot-dot"></span></span></p>
+  <div class="foot-base">
+    <p>© 2026 Capture Camera Productions, Delhi</p>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#shoot">Shoots</a><a href="#contact">Start a project</a></nav>
+  </div>
 </footer>
 
 <dialog class="player" aria-label="Film player">

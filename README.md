@@ -18,6 +18,7 @@ npm run dev
 | Text | `index.html` |
 | Films, titles, categories | `src/data.js`, with an 800×450 poster in `public/media/poster/<youtube id>.webp` |
 | Showreel | `public/media/reel.mp4` (desktop), `reel-sm.mp4` (phone), `reel.webp` (first image). Keep 1920×806, or update `REEL_ASPECT` in `src/stage.js` and `.reel-video` in `src/style.css` |
+| Chatbot questions, answers and trigger words | `src/chat-answers.js` |
 | Colours and type | top of `src/style.css` |
 | 3D scene | `src/stage.js` |
 

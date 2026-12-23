@@ -1,4 +1,4 @@
-import { FILMS, CATEGORIES } from './data.js';
+import { FILMS, FEATURED, CATEGORIES } from './data.js';
 
 const TILT = Math.sin((4 * Math.PI) / 180);
 const mod = (n, m) => ((n % m) + m) % m;
@@ -8,8 +8,9 @@ export function createWork(root, still) {
   const tabs = root.querySelector('.tabs'), title = root.querySelector('.now-title strong'), kind = root.querySelector('.now-title span');
   let films = [], cells = [], rot = 0, target = 0, front = -1, step = 0, radius = 0, drag = null, moved = 0;
 
-  const groups = [['All', FILMS], ...CATEGORIES.map((c, i) => [c, FILMS.filter((f) => f.cat === i)])];
-  tabs.innerHTML = groups.map(([name, list], i) => `<button type="button" aria-pressed="${!i}" data-i="${i}">${name} <span>${list.length}</span></button>`).join('');
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.700 5.700 6.200.850-4.550 4.350 1.150 6.200L12 17.100l-5.500 3 1.150-6.200L3.100 9.550l6.200-.850z"/></svg>';
+  const groups = [[star, FEATURED], ...CATEGORIES.map((c, i) => [c, FILMS.filter((f) => f.cat === i)])];
+  tabs.innerHTML = groups.map(([name], i) => `<button type="button" aria-pressed="${!i}" data-i="${i}"${i ? "" : ' class="tab-star" aria-label="Featured films"'}>${name}</button>`).join('');
   tabs.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -49,13 +50,25 @@ export function createWork(root, still) {
       front = f;
       cells[f].classList.add('front');
       title.textContent = films[f].title;
-      kind.textContent = CATEGORIES[films[f].cat];
+      kind.textContent = films[f].label || CATEGORIES[films[f].cat];
     }
   }
 
   const go = (n) => { target = Math.round(target / step) * step - n * step; };
 
+  // Scrolling through the section turns the drum; it settles on a film when the scroll stops.
+  let lastTop = null, idle = 0, rest = 0; // rest: turning still owed after the drum settled
+  function scrolled() {
+    const box = root.getBoundingClientRect(), pinned = box.height - innerHeight;
+    const top = pinned > 200 ? Math.max(-pinned, Math.min(0, box.top)) : box.top, d = lastTop === null ? 0 : lastTop - top;
+    lastTop = top;
+    if (still || drag || Math.abs(d) > innerHeight) return;
+    if (Math.abs(d) > 0.3) { target += rest - (d / (innerHeight * 0.42)) * step; rest = 0; idle = 0; }
+    else if (++idle === 10) { const to = Math.round(target / step) * step; rest = target - to; target = to; }
+  }
+
   function update() {
+    scrolled();
     if (Math.abs(target - rot) < 0.01) { if (rot !== target) { rot = target; paint(); } return; }
     rot += (target - rot) * (still ? 1 : drag ? 0.35 : 0.085);
     paint();
@@ -97,7 +110,7 @@ export function createWork(root, still) {
   root.querySelectorAll('[data-spin]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.spin))));
   root.querySelector('.now-watch').addEventListener('click', () => play(films[front]));
 
-  fill(FILMS);
+  fill(FEATURED);
   return { update, layout };
 }
 

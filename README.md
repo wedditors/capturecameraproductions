@@ -23,7 +23,7 @@ npm run dev
 
 ## Contact form
 
-Five steps, modelled on the wedditors.com form. Nothing is stored yet: when someone finishes, their answers open as a ready-made WhatsApp message or email.
+Five steps, modelled on the wedditors.com form. Nothing is stored yet: when someone finishes, their answers open as a ready-made email.
 
 To connect Google Sheets, paste an Apps Script web app URL into `ENQUIRY_ENDPOINT` in `src/config.js`. The form then sends each enquiry there as JSON.
 

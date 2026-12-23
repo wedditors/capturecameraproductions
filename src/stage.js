@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { FILMS } from './data.js';
 import wave from './waveform.json';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -22,24 +21,12 @@ const SCREEN_Y = 1.4;
 // Scroll chapters, as fractions of the pinned section.
 const T = { lift: [0.02, 0.1], build: [0.06, 0.36], play: [0.36, 0.63], gather: [0.63, 0.8], grow: [0.76, 0.93] };
 
-// Opening composition: screen x, screen y (-1..1), distance, scale, rotation x/y/z.
-const WIDE = [
-  [0.16, 0.3, 9.6, 1.85, 0.04, -0.26, 0.04], [-0.66, 0.38, 9.4, 1.5, -0.06, 0.42, -0.06], [0.8, 0.24, 8.8, 1.45, 0.02, -0.55, 0.07],
-  [-0.27, 0.5, 12, 1.4, 0.16, 0.3, 0.09], [0.52, 0.6, 12.5, 1.4, 0.16, -0.3, -0.08], [1.05, 0.66, 9.6, 1.3, 0.14, -0.65, 0.1],
-  [-1.08, 0.66, 10, 1.3, 0.1, 0.65, -0.1], [-1.06, 0.0, 9, 1.15, 0.02, 0.8, 0.05], [1.08, -0.24, 9, 1.1, -0.1, -0.8, -0.08],
-  [-0.24, 0.1, 15, 1.45, 0, 0.35, 0.05], [0.47, 0.0, 15.5, 1.4, 0, -0.35, -0.06], [-0.8, 0.0, 16, 1.4, 0.02, 0.5, 0.05],
-  [0.12, 0.68, 19, 1.5, 0.12, 0.1, 0.1], [-0.52, 0.72, 20, 1.5, 0.12, 0.4, -0.1], [0.82, 0.68, 19, 1.5, 0.1, -0.4, 0.12],
-  [0.92, 0.0, 19, 1.4, 0, -0.5, 0.04], [0.06, 0.02, 23, 1.5, 0, 0.12, -0.06], [-0.5, 0.1, 24, 1.5, 0, 0.3, 0.08],
-  [0.34, 0.62, 25, 1.5, 0.08, -0.2, 0.02], [0.7, 0.04, 25, 1.5, 0, -0.3, -0.04], [-0.84, 0.68, 24, 1.5, 0.12, 0.5, 0.06], [-0.06, 0.56, 26, 1.5, 0.05, 0.2, 0.1],
-];
-const TALL = [
-  [0.12, 0.42, 9.6, 1.5, 0.05, -0.3, 0.03], [-0.62, 0.66, 9.6, 1.25, -0.05, 0.45, -0.06], [0.78, 0.68, 9.4, 1.25, 0.05, -0.5, 0.08],
-  [-0.1, 0.9, 10.5, 1.2, 0.3, 0.15, 0.06], [-0.92, 0.36, 9.8, 1.15, 0.02, 0.65, 0.05], [1.0, 0.24, 9.8, 1.1, 0, -0.65, -0.07],
-  [-0.3, 0.2, 14, 1.4, 0, 0.3, 0.05], [0.42, 0.17, 15, 1.4, 0, -0.35, -0.05], [0.35, 0.8, 15, 1.4, 0.15, -0.2, 0.1], [-0.6, 0.98, 14, 1.3, 0.2, 0.4, -0.1],
-  [0.9, 0.95, 14, 1.3, 0.2, -0.4, 0.05], [0.0, 0.62, 18, 1.6, 0.1, 0.1, -0.05], [-0.7, 0.5, 19, 1.5, 0.05, 0.4, 0.06], [0.66, 0.46, 19, 1.5, 0.05, -0.3, -0.06],
-  [-0.95, 0.16, 18, 1.4, 0, 0.5, 0.02], [0.1, 0.24, 22, 1.5, 0, 0, 0.05], [-0.35, 0.78, 23, 1.5, 0.1, 0.2, 0.08], [0.7, 0.32, 23, 1.5, 0, -0.3, 0.06],
-  [-0.4, 0.36, 24, 1.5, 0, 0.3, -0.04], [0.3, 0.56, 24, 1.5, 0.05, -0.1, 0.1], [0.95, 0.56, 22, 1.5, 0.1, -0.5, 0.02], [-0.85, 0.84, 23, 1.5, 0.1, 0.5, 0],
-];
+// The opening ribbon: clips bent around a slow spiral, like film coming off a reel.
+const WIDE = { radius: 5, scale: 1.55, gap: 0.14, start: 1.62, pitch: 2.1, lift: 0.75, x: 0.1, y: 2.2, z: 0.3, tilt: -0.07 };
+const TALL = { radius: 2.7, scale: 0.98, gap: 0.09, start: 0.9, pitch: 1.35, lift: 0, x: 0, y: 2.5, z: 0, tilt: -0.06 };
+
+// The strongest stills, in the order they come off the reel.
+const REEL = ['JzofaBXv6Ug', 'FE_sxDPWt1g', 'U1UMn5SKw34', 'B3PVfGK5rmg', 'DK1AD4t8UdE', 'GOAVtxewMLM', 'gek0TH6VbQA', 'Pl7bJyDanjo', 'qjzQjqfGOC8', 'Lc6otfdAFDY', 'jMM987WsTtw', 'opje4LjHc-0', 'fm1kPY5DofI', '39hZOX_gBDY', 'l7MNiGOkHeQ', 'VbnVVyL8d-c', 'WtRl3pUBCJM', 'RS-s2aTiQfI', '-hkyi_c4MpY', 'B5rj7INHi1c', 'b88akCOruZ0', 'ndAJff7S1Bs'];
 
 // Clips on the timeline: [track, start, length].
 const TRACKS = [
@@ -49,33 +36,108 @@ const TRACKS = [
 ];
 const CLIPS = TRACKS.flatMap((t, track) => t.map(([start, len]) => ({ track, len, x: start + len / 2 - LENGTH / 2 })));
 
-const frameVertex = /* glsl */ `
-  varying vec2 vUv; varying vec3 vWorld; varying vec3 vNormalW;
+// A clip is a thin sheet with rounded corners. It is sized, trimmed and bent here,
+// so corners stay round at any length and the ribbon stays smooth.
+const clipGLSL = /* glsl */ `
+  attribute vec2 aCorner; attribute vec2 aRound; attribute float aDepth;
+  uniform vec2 uSize; uniform float uBend; uniform float uShear;
+  vec3 clipFlat() { return vec3(aCorner * (uSize * 0.5 - 0.055) + aRound * 0.055, aDepth * 0.022); }
+  vec3 clipBend(vec3 p) {
+    float y = p.y + p.x * uShear;
+    if (uBend < 0.0005) return vec3(p.x, y, p.z);
+    float r = 1.0 / uBend, a = p.x * uBend;
+    return vec3((r + p.z) * sin(a), y, (r + p.z) * cos(a) - r);
+  }`;
+
+const clipVertex = /* glsl */ `
+  ${clipGLSL}
+  attribute vec3 aNormal;
+  varying vec2 vUv; varying vec3 vWorld; varying vec3 vNormalW; varying float vEdge;
   void main() {
-    vUv = uv;
-    vec4 w = modelMatrix * vec4(position, 1.0);
+    vec3 p = clipFlat();
+    vUv = p.xy / uSize + 0.5;
+    vEdge = 1.0 - abs(aNormal.z);
+    float a = p.x * uBend;
+    vec3 n = vec3(aNormal.x * cos(a) + aNormal.z * sin(a), aNormal.y, aNormal.z * cos(a) - aNormal.x * sin(a));
+    vec4 w = modelMatrix * vec4(clipBend(p), 1.0);
     vWorld = w.xyz;
-    vNormalW = normalize(mat3(modelMatrix) * normal);
+    vNormalW = normalize(mat3(modelMatrix) * n);
     gl_Position = projectionMatrix * viewMatrix * w;
   }`;
 
-// Footage starts flat, the way a camera records it. Everything left of uPlay has been graded.
-const frameFragment = /* glsl */ `
-  uniform sampler2D uMap; uniform vec2 uCrop; uniform float uPlay; uniform float uGloss; uniform vec3 uBg;
-  varying vec2 vUv; varying vec3 vWorld; varying vec3 vNormalW;
+// On the timeline footage first goes flat, the way a camera records it.
+// Everything left of uPlay has been graded.
+const clipFragment = /* glsl */ `
+  uniform sampler2D uMap; uniform vec2 uCrop; uniform float uPlay; uniform float uFlat; uniform float uSoft; uniform vec3 uBg;
+  varying vec2 vUv; varying vec3 vWorld; varying vec3 vNormalW; varying float vEdge;
   void main() {
-    vec3 c = texture2D(uMap, 0.5 + (vUv - 0.5) * uCrop).rgb;
+    vec3 n = normalize(vNormalW);
+    vec3 v = normalize(vWorld - cameraPosition);
+    float far = smoothstep(9.0, 21.0, distance(vWorld, cameraPosition));
+    vec2 uv = vUv;
+    if (!gl_FrontFacing) { uv.x = 1.0 - uv.x; }
+    vec3 c = texture2D(uMap, 0.5 + (uv - 0.5) * uCrop, far * 3.2 * uSoft).rgb;
     float l = dot(c, vec3(0.299, 0.587, 0.114));
     vec3 flatLook = mix(vec3(l), c, 0.62) * 0.74 + vec3(0.15, 0.157, 0.16);
-    c = mix(c, flatLook, smoothstep(uPlay - 0.015, uPlay + 0.015, vWorld.x));
-    vec3 v = normalize(vWorld - cameraPosition);
-    vec3 r = reflect(v, normalize(vNormalW));
-    float box = smoothstep(0.18, 0.34, r.y) * smoothstep(0.72, 0.5, r.y) * smoothstep(0.75, 0.45, abs(r.x + 0.12));
-    c += box * 0.16 * uGloss;
-    c = mix(c, uBg, pow(1.0 - abs(dot(v, normalize(vNormalW))), 4.0) * 0.5 * uGloss);
-    c = mix(c, uBg, smoothstep(13.0, 33.0, distance(vWorld, cameraPosition)) * 0.85 * uGloss);
+    c = mix(c, flatLook, uFlat * smoothstep(uPlay - 0.015, uPlay + 0.015, vWorld.x));
+    // One soft studio light overhead, rolling across the curve
+    vec3 r = reflect(v, n);
+    float light = smoothstep(0.1, 0.55, r.y) * smoothstep(0.95, 0.55, r.y) * smoothstep(0.9, 0.1, abs(r.x + 0.25));
+    float rim = pow(1.0 - abs(dot(v, n)), 3.0);
+    c += light * 0.13;
+    c = mix(c, vec3(1.0), rim * 0.28);
+    c = mix(c, vec3(0.62, 0.65, 0.65) + 0.36 * max(0.0, n.y), smoothstep(0.4, 0.6, vEdge));
+    c = mix(c, uBg, far * mix(0.22, 0.62, uSoft));
     gl_FragColor = vec4(c, 1.0);
   }`;
+
+const screenVertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const screenFragment = /* glsl */ `
+  uniform sampler2D uMap; uniform vec2 uCrop; varying vec2 vUv;
+  void main() { gl_FragColor = vec4(texture2D(uMap, 0.5 + (vUv - 0.5) * uCrop).rgb, 1.0); }`;
+
+// The studio cove: brighter where the light lands, falling away to the corners.
+const coveVertex = /* glsl */ `varying vec2 vP; void main() { vP = position.xy; gl_Position = vec4(position.xy, 0.9999, 1.0); }`;
+const coveFragment = /* glsl */ `
+  uniform vec3 uBg; varying vec2 vP;
+  void main() {
+    float d = length((vP - vec2(0.15, 0.35)) * vec2(0.75, 0.9));
+    gl_FragColor = vec4(uBg * mix(1.09, 0.93, smoothstep(0.0, 1.5, d)), 1.0);
+  }`;
+
+function clipGeometry() {
+  // Columns from left to right: a rounded corner, the straight run, a rounded corner.
+  const cols = [];
+  for (let i = 0; i <= 7; i++) { const a = (i / 7) * Math.PI / 2; cols.push([-1, -Math.cos(a), Math.sin(a)]); }
+  for (let i = 1; i < 18; i++) cols.push([-1 + (i / 18) * 2, 0, 1]);
+  for (let i = 0; i <= 7; i++) { const a = (i / 7) * Math.PI / 2; cols.push([1, Math.sin(a), Math.cos(a)]); }
+  const corner = [], round = [], depth = [], normal = [], index = [];
+  const vert = (c, s, z, n) => { corner.push(c[0], s); round.push(c[1], s * c[2]); depth.push(z); normal.push(...n); return depth.length - 1; };
+  const quad = (a, b, c, d) => index.push(a, b, c, c, b, d);
+  for (const z of [1, -1]) for (let i = 0; i < cols.length - 1; i++) {
+    const n = [0, 0, z], [l, r] = z > 0 ? [cols[i], cols[i + 1]] : [cols[i + 1], cols[i]];
+    quad(vert(l, -1, z, n), vert(r, -1, z, n), vert(l, 1, z, n), vert(r, 1, z, n));
+  }
+  for (const s of [1, -1]) for (let i = 0; i < cols.length - 1; i++) {
+    const [l, r] = s > 0 ? [cols[i], cols[i + 1]] : [cols[i + 1], cols[i]];
+    const nl = [l[1], s * l[2], 0], nr = [r[1], s * r[2], 0];
+    quad(vert(l, s, 1, nl), vert(r, s, 1, nr), vert(l, s, -1, nl), vert(r, s, -1, nr));
+  }
+  for (const e of [cols[0], cols[cols.length - 1]]) {
+    const s = e[0], n = [s, 0, 0];
+    quad(vert(e, -s, 1, n), vert(e, s, 1, n), vert(e, -s, -1, n), vert(e, s, -1, n));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('aCorner', new THREE.Float32BufferAttribute(corner, 2));
+  g.setAttribute('aRound', new THREE.Float32BufferAttribute(round, 2));
+  g.setAttribute('aDepth', new THREE.Float32BufferAttribute(depth, 1));
+  g.setAttribute('aNormal', new THREE.Float32BufferAttribute(normal, 3));
+  g.setAttribute('position', new THREE.Float32BufferAttribute(depth.flatMap((z, i) => [corner[i * 2] * CLIP_W / 2, corner[i * 2 + 1] * CLIP_H / 2, z * 0.02]), 3));
+  g.setIndex(index);
+  return g;
+}
 
 const barVertex = /* glsl */ `
   uniform float uRise; varying float vX;
@@ -105,7 +167,6 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
-  const heroCam = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
   const bg = CYC.clone();
   const bgLinear = new THREE.Color();
   scene.background = bgLinear;
@@ -131,34 +192,40 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
 
   // Shared uniforms
   const uPlay = { value: -99 };
-  const uGloss = { value: 1 };
+  const uFlat = { value: 0 };
+  const uSoft = { value: 1 }; // distance blur, only while the ribbon is up
   const uBg = { value: bg };
+
+  const cove = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: coveVertex, fragmentShader: coveFragment, uniforms: { uBg }, depthWrite: false, depthTest: false }));
+  cove.frustumCulled = false;
+  cove.renderOrder = -10;
+  scene.add(cove);
 
   const loader = new THREE.TextureLoader();
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const bodyGeo = new THREE.BoxGeometry(CLIP_W, CLIP_H, 0.07);
-  const faceGeo = new THREE.PlaneGeometry(CLIP_W, CLIP_H);
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1b1e20, roughness: 0.35, metalness: 0.1 });
+  const geometry = clipGeometry();
 
   const clips = CLIPS.map((c, i) => {
-    const film = FILMS[i % FILMS.length];
-    const tex = loader.load(film.poster, () => { dirty = true; });
+    const tex = loader.load(`./media/poster/${REEL[i % REEL.length]}.webp`, () => { dirty = true; });
     tex.anisotropy = aniso;
-    const uCrop = { value: new THREE.Vector2(1, 1) };
-    const face = new THREE.Mesh(faceGeo, new THREE.ShaderMaterial({
-      vertexShader: frameVertex, fragmentShader: frameFragment, uniforms: { uMap: { value: tex }, uCrop, uPlay, uGloss, uBg },
+    const uCrop = { value: new THREE.Vector2(1, 1) }, uSize = { value: new THREE.Vector2(CLIP_W, CLIP_H) }, uBend = { value: 0 }, uShear = { value: 0 };
+    const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
+      vertexShader: clipVertex, fragmentShader: clipFragment, side: THREE.DoubleSide,
+      uniforms: { uMap: { value: tex }, uCrop, uSize, uBend, uShear, uPlay, uFlat, uSoft, uBg },
     }));
-    face.position.z = 0.0365;
-    const body = new THREE.Mesh(bodyGeo, bodyMat);
-    body.castShadow = true;
-    const group = new THREE.Group();
-    group.add(body, face);
-    scene.add(group);
+    // Shadows need the same bend as the picture.
+    const depth = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
+    depth.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, { uSize, uBend, uShear });
+      shader.vertexShader = shader.vertexShader.replace('void main() {', `${clipGLSL}\nvoid main() {`).replace('#include <begin_vertex>', 'vec3 transformed = clipBend(clipFlat());');
+    };
+    mesh.customDepthMaterial = depth;
+    mesh.castShadow = true;
+    mesh.frustumCulled = false;
+    scene.add(mesh);
     return {
-      ...c, group, uCrop,
-      home: new THREE.Vector3(), homeQ: new THREE.Quaternion(), homeS: 1,
+      ...c, mesh, uCrop, uSize, uBend, uShear, i,
       slot: new THREE.Vector3(c.x, CLIP_H / 2 + 0.12 + c.track * (CLIP_H + 0.07), c.track * -0.16),
-      phase: i * 1.7,
       buildDelay: ((i * 7) % CLIPS.length) / CLIPS.length,
       gatherDelay: Math.abs(c.x) / (LENGTH / 2),
     };
@@ -186,8 +253,8 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
   const reelTex = new THREE.VideoTexture(video);
   const uReelCrop = { value: new THREE.Vector2(1, 1) };
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-    vertexShader: frameVertex, fragmentShader: frameFragment,
-    uniforms: { uMap: { value: loader.load(video.poster) }, uCrop: uReelCrop, uPlay: { value: 99 }, uGloss: { value: 0 }, uBg },
+    vertexShader: screenVertex, fragmentShader: screenFragment,
+    uniforms: { uMap: { value: loader.load(video.poster) }, uCrop: uReelCrop },
   }));
   scene.add(screen);
   video.addEventListener('playing', () => { screen.material.uniforms.uMap.value = reelTex; }, { once: true });
@@ -196,13 +263,7 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
   let W = 1, H = 1, tall = false, screenAspect = REEL_ASPECT, dirty = true;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), look = new THREE.Vector3(), q1 = new THREE.Quaternion(), e1 = new THREE.Euler();
-  const FRONT = new THREE.Quaternion();
-
-  function heroCamera(cam) {
-    cam.position.set(0, 2.4, 13);
-    cam.lookAt(0, 1.9, 0);
-    cam.updateMatrixWorld();
-  }
+  const FRONT = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), home = new THREE.Vector3(), homeQ = new THREE.Quaternion(), spin = new THREE.Quaternion();
 
   function resize() {
     const r = canvas.getBoundingClientRect();
@@ -211,20 +272,11 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
     tall = W / H < 0.85;
     renderer.setPixelRatio(Math.min(devicePixelRatio, slow ? 1 : tall ? 2 : 1.75));
     renderer.setSize(W, H, false);
-    camera.aspect = heroCam.aspect = W / H;
-    camera.updateProjectionMatrix(); heroCam.updateProjectionMatrix();
-    heroCamera(heroCam);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
     // Must match .reel-video in the stylesheet.
     screenAspect = tall ? 0.9 : Math.min(REEL_ASPECT, Math.max(REEL_ASPECT, W / H));
     uReelCrop.value.set(Math.min(1, screenAspect / REEL_ASPECT), Math.min(1, REEL_ASPECT / screenAspect));
-    const set = tall ? TALL : WIDE;
-    clips.forEach((c, i) => {
-      const [u, v, d, s, rx, ry, rz] = set[i % set.length];
-      v1.set(u, v, 0.5).unproject(heroCam).sub(heroCam.position).normalize();
-      c.home.copy(heroCam.position).addScaledVector(v1, d);
-      c.homeQ.setFromEuler(e1.set(rx, ry, rz));
-      c.homeS = s * (tall ? 0.62 : clamp(W / H / 1.7, 0.7, 1.1));
-    });
     dirty = true;
   }
 
@@ -261,7 +313,7 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
     const dark = ease(span(p, 0.65, 0.75));
     bg.setRGB(CYC.r * (1 - dark), CYC.g * (1 - dark), CYC.b * (1 - dark));
     bgLinear.copy(bg).convertSRGBToLinear();
-    floor.material.opacity = 0.2 * (1 - dark);
+    floor.material.opacity = 0.16 * (1 - dark);
 
     // Camera: straight on, then low along the timeline, then front row centre.
     const kz = tall ? 1.35 : 1;
@@ -281,26 +333,40 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
     camera.updateMatrixWorld();
 
     // Clips
+    uFlat.value = ease(span(build, 0.35, 0.95));
+    uSoft.value = 1 - ease(span(build, 0, 0.6));
+    const spiral = tall ? TALL : WIDE;
+    const fit = tall ? 1 : clamp(W / H / 1.78, 0.74, 1.12);
+    const R = spiral.radius * fit, step = (CLIP_W * spiral.scale * fit + spiral.gap) / R;
+    const N = clips.length;
+    const drift = still ? 0 : time * 0.09;
+    spin.setFromEuler(e1.set(0.03 + mouse.y * 0.02, mouse.x * 0.05, spiral.tilt));
     for (const c of clips) {
       const a = easeInOut(span(build, c.buildDelay * 0.45, c.buildDelay * 0.45 + 0.55));
       const g = easeInOut(span(gather, c.gatherDelay * 0.3, c.gatherDelay * 0.3 + 0.7));
-      const o = c.group;
-      o.position.lerpVectors(c.home, c.slot, a);
+      const o = c.mesh;
+      // Place on the spiral. Clips feed in at one end and leave at the other.
+      const u = (c.i + drift) % N, angle = spiral.start - u * step, turns = (spiral.start - angle) / (2 * Math.PI);
+      home.set(Math.sin(angle) * R, spiral.pitch * (turns + spiral.lift * turns * turns), // climbs faster as it goes, clear of the menu
+        Math.cos(angle) * R).applyQuaternion(spin);
+      home.x += spiral.x; home.y += spiral.y; home.z += spiral.z;
+      homeQ.setFromAxisAngle(UP, angle).premultiply(spin);
+      const ends = ease(clamp(u / 0.9)) * ease(clamp((N - u) / 0.9));
+      o.position.lerpVectors(home, c.slot, a);
       o.position.z += Math.sin(a * Math.PI) * 1.4;
-      if (!still) o.position.y += Math.sin(time * 0.6 + c.phase) * 0.07 * (1 - a);
-      o.quaternion.slerpQuaternions(c.homeQ, FRONT, a);
-      if (!still && a < 1) o.quaternion.multiply(q1.setFromEuler(e1.set(Math.sin(time * 0.4 + c.phase) * 0.03 * (1 - a), Math.cos(time * 0.35 + c.phase) * 0.05 * (1 - a), 0)));
-      const trim = c.len / CLIP_W;
-      const s = lerp(c.homeS, 1, a);
-      const w = lerp(1, trim, a);
+      o.quaternion.slerpQuaternions(homeQ, FRONT, a);
       if (g > 0) {
         o.position.lerp(v1.set(0, SCREEN_Y, -0.12 - c.gatherDelay * 0.3), g);
         o.position.z += Math.sin(g * Math.PI) * 1.2;
       }
-      const shrink = lerp(1, 0.5, g);
-      o.scale.set(s * w * shrink, s * shrink, s);
-      c.uCrop.value.set(w, 1);
-      o.visible = g < 0.995;
+      const s = lerp(spiral.scale * fit * lerp(0.001, 1, ends), 1, a) * lerp(1, 0.5, g);
+      o.scale.setScalar(s);
+      const w = lerp(CLIP_W, c.len, a);
+      c.uSize.value.set(w, CLIP_H);
+      c.uCrop.value.set(w / CLIP_W, 1);
+      c.uBend.value = ((spiral.scale * fit) / R) * (1 - a);
+      c.uShear.value = (-spiral.pitch * (1 + 2 * spiral.lift * turns) / (2 * Math.PI * R)) * (1 - a);
+      o.visible = g < 0.995 && (a > 0 || ends > 0.03);
     }
 
     bars.material.uniforms.uRise.value = ease(span(build, 0.45, 1)) * (1 - ease(span(gather, 0, 0.5)));

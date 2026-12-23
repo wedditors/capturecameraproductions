@@ -1,5 +1,5 @@
 import countries from './countries.json';
-import { ENQUIRY_ENDPOINT, WHATSAPP, EMAIL } from './config.js';
+import { ENQUIRY_ENDPOINT, EMAIL } from './config.js';
 
 const LABELS = {
   services: 'Needs', type: 'Video type', platform: 'Software', format: 'Shown on', footage: 'Footage ready', edits: 'Number of videos', deadline: 'Needed by',
@@ -11,7 +11,7 @@ const DRAFT = 'capture-camera-brief';
 export function createForm() {
   const form = document.querySelector('#enquiry-form'), done = document.querySelector('.handoff');
   const steps = [...form.querySelectorAll('[data-step]')], bar = form.querySelector('.progress'), status = form.querySelector('.form-status');
-  const submit = form.querySelector('[data-submit]');
+  const submit = form.querySelector('[data-submit]'), copy = done.querySelector('[data-copy]');
   let current = 0, busy = false;
 
   for (const [code, name, calling] of countries) {
@@ -63,9 +63,12 @@ export function createForm() {
   function handOff(data) {
     const text = Object.entries(LABELS).filter(([k]) => data[k]).map(([k, l]) => `${l}: ${data[k]}`).join('\n');
     done.querySelector('h3').textContent = 'Your brief is ready';
-    done.querySelector('p').textContent = 'Choose how to send it to us. Your answers are already filled in.';
-    done.querySelector('[data-send=whatsapp]').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`New project enquiry\n\n${text}`)}`;
-    done.querySelector('[data-send=email]').href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry from ${data.company || data.name}`)}&body=${encodeURIComponent(text)}`;
+    done.querySelector('p').textContent = `Your answers are already in the email. If it doesn’t open, copy them and write to ${EMAIL}.`;
+    done.querySelector('[data-send]').href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry from ${data.company || data.name}`)}&body=${encodeURIComponent(text)}`;
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy blocked by browser'; }
+      setTimeout(() => { copy.textContent = 'Copy my answers'; }, 2200);
+    };
     finish(true);
   }
 
@@ -89,7 +92,7 @@ export function createForm() {
       const r = await fetch(ENQUIRY_ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error(String(r.status));
       done.querySelector('h3').textContent = 'Enquiry sent';
-      done.querySelector('p').textContent = 'We have your brief and will reply by email or WhatsApp.';
+      done.querySelector('p').textContent = 'We have your brief and will reply by email.';
       form.reset();
       try { sessionStorage.removeItem(DRAFT); } catch { /* storage is optional */ }
       finish(false);

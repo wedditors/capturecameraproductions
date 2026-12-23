@@ -111,8 +111,8 @@ export function createChat({ still, goTo, form }) {
     for (const a of [...ANSWERS, START]) {
       const known = a.words.split(' ');
       // Everyday words such as "do" or "what" count for less than the subject.
-      const score = words.reduce((s, w) => s + (known.includes(w) ? (/^(what|do|when|much|new|day|work|kya|video|project|help|show)$/.test(w) ? 0.5 : 1) : 0), 0);
-      const weight = score * (a === ANSWERS[0] ? 0.8 : 1); // the general answer gives way to a more exact one
+      const score = words.reduce((s, w) => s + (known.includes(w) ? (/^(what|do|how|when|new|day|work|kya|video|project|help|show)$/.test(w) ? 0.5 : 1) : 0), 0);
+      const weight = score * (a === ANSWERS[0] ? 0.85 : 1); // the general answer gives way to a more exact one
       if (weight > top) { top = weight; best = a; }
     }
     return best;

@@ -1,6 +1,6 @@
 # Handoff: Capture Camera website
 
-Last updated: 24 Dec 2026 (IST), after adding the chatbot.
+Last updated: 24 Dec 2026 (IST), after the no-prices note for the chatbot.
 Read this first when continuing the work, in any tool. Update it after every change that goes live.
 
 ## हिंदी में, एक नज़र में
@@ -38,6 +38,7 @@ How to run the code and where to change text, films, video and colours: `README.
 - **Work tabs:** no film counts and no "All" tab. The first tab is a plain star icon with 4 to 5 special films (gym, 3D, travel, colour grading) that turn with the scroll.
 - **Animation in every section.**
 - Social links are icons, not words.
+- **No prices anywhere, chatbot included.** The price is agreed with each client after talking through what they need. Work is presented as a set workflow, tracked from brief to delivery.
 - **Chatbot:** the owner chose the kind with buttons and fixed answers, no API key. An AI bot only if asked for.
 - Current photos and videos come from the old site and are placeholders until better files arrive.
 - wedditors.com and app.wedditors.com are on the same Hostinger plan. Never touch them.
@@ -50,7 +51,7 @@ Page order: hero and showreel, services, grading slider, work drum (29 films), s
 
 The shoot section is a 3D cinema lens built in code (`src/lens.js`): its iris opens on scroll and the showreel plays inside. `public/media/lens*.webp` are stills of it for browsers without 3D. The featured films are the `PICKS` list in `src/data.js`.
 
-The chatbot (`src/chat.js`, all wording in `src/chat-answers.js`) runs in the page and sends nothing anywhere. It answers from buttons or typed words (English, Hinglish, Hindi; replies are in English), shows work by category, and "Start a project" fills the first answers into the contact form. It says only what the site already says: no prices or day counts until the owner gives them. Its button hides over the opening and from the contact form down, where it would cover other buttons.
+The chatbot (`src/chat.js`, all wording in `src/chat-answers.js`) runs in the page and sends nothing anywhere. It answers from buttons or typed words (English, Hinglish, Hindi; replies are in English), shows work by category, and "Start a project" fills the first answers into the contact form. It says only what the site already says: no prices and no day counts. Its button hides over the opening and from the contact form down, where it would cover other buttons.
 
 ## Done
 
@@ -64,7 +65,7 @@ The chatbot (`src/chat.js`, all wording in `src/chat-answers.js`) runs in the pa
 ## Open
 
 - [ ] Better videos and photos from the owner
-- [ ] Chatbot: real prices, delivery times and any extra questions, if the owner wants them in the answers
+- [ ] Tracking system: the owner mentioned one. Ask whether clients should see it on the site or only the team
 - [ ] Google Sheet: put the Apps Script URL in `ENQUIRY_ENDPOINT` in `src/config.js`, build, deploy, send a test enquiry. Until then the answers open in the visitor's email app
 - [ ] Domain, only when the owner says so: add it in Hostinger, change A/CNAME at Wix, **leave the MX records alone**. Link previews (`og:image`) already point to www.capturecamera.com and work only after this
 - [ ] Owner may want the visitor's WhatsApp field removed from the form (asked, not answered)
@@ -83,4 +84,6 @@ The chatbot (`src/chat.js`, all wording in `src/chat-answers.js`) runs in the pa
 - The GitHub repository is public. No passwords, keys or private numbers in it. The removed phone numbers are still in its old history.
 - A push to `main` also rebuilds the old GitHub Pages copy.
 - After changing the opening, check 320, 390, 768 and 1366 px and a phone held sideways. `src/stage.js` places the ribbon relative to the headline.
+- The owner may open the old Claude preview link instead of the live site. Update it with every change, or it shows old designs.
+- `public/.htaccess` makes browsers check for a new page on every visit.
 - In shaders, clamp what goes into `exp()`: an overflow there once painted part of the lens iris black.

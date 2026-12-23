@@ -1,0 +1,6 @@
+<IfModule mod_headers.c>
+  # Always look for a newer page; the hashed files in assets/ can be kept.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

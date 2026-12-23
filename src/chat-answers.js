@@ -6,12 +6,17 @@ export const ANSWERS = [
   {
     ask: 'What do you do?',
     say: ['We’re a post-production studio. We edit, grade, mix sound, design titles and graphics, and make 3D animation.', 'We can also shoot the film for you.'],
-    words: 'what do services service offer edit editing editor video colour color grade grading sound audio mix titles graphics captions subtitles logo 3d animation help kaam karte kya काम एडिट एडिटिंग सर्विस',
+    words: 'what do services service offer edit editing editor video colour color grade grading sound audio mix titles graphics captions subtitles logo 3d animation help kaam karte kya क्या काम करते एडिट एडिटिंग सर्विस',
   },
   {
     ask: 'What does it cost?',
-    say: ['It depends on how much footage there is, how many videos you need and how finished they should be.', 'Answer a few questions here and we’ll reply with the scope and a quote.'],
+    say: ['There’s no fixed price list. The price follows what your project needs.', 'Send us the brief through the form or by email. We’ll talk it through and give you a quote for exactly that.'],
     words: 'cost price prices pricing rate rates charge charges fee fees budget quote money expensive cheap much kitna kitne paisa paise rupees daam कितना कितने पैसे पैसा दाम रेट कीमत खर्च',
+  },
+  {
+    ask: 'How does it work?',
+    say: ['First you send the brief: what you need, the footage you have and the date.', 'Then we talk it through and agree the scope, the price and the delivery date.', 'From there the project follows a set workflow, and we track it from brief to delivery.'],
+    words: 'how work kaam karte काम करते process workflow works steps stages track tracking status progress system manage kaise tarika कैसे प्रोसेस तरीका ट्रैकिंग स्टेटस',
   },
   {
     ask: 'How long does it take?',
@@ -19,15 +24,15 @@ export const ANSWERS = [
     words: 'long time days day weeks week deadline delivery deliver fast urgent quick soon turnaround when din samay jaldi kab दिन समय जल्दी कब टाइम',
   },
   {
-    ask: 'Can you shoot it too?',
-    say: ['Yes. Our crew films commercials, promos, interviews, documentaries, music videos, products, fashion, resorts and events.', 'The same studio then takes the footage into the edit.'],
-    words: 'shoot shooting film filming camera crew shoots record videographer cameraman shut शूट शूटिंग कैमरा',
-  },
-  {
     ask: 'Show me your work',
     say: ['Which kind would you like to see?'],
     work: true,
     words: 'work portfolio samples sample examples example showreel reel films projects previous show dikhao काम दिखाओ पोर्टफोलियो सैंपल',
+  },
+  {
+    ask: 'Can you shoot it too?',
+    say: ['Yes. Our crew films commercials, promos, interviews, documentaries, music videos, products, fashion, resorts and events.', 'The same studio then takes the footage into the edit.'],
+    words: 'shoot shooting film filming camera crew shoots record videographer cameraman shut शूट शूटिंग कैमरा',
   },
   {
     ask: 'Which software do you use?',
@@ -59,4 +64,4 @@ export const START = {
 };
 
 export const LOST = ['I don’t have an answer for that one.', 'Email contact@capturecamera.com and the studio will reply, or pick a question below.'];
-export const GREETING = /^(hi+|hey+|hello+|hlo|namaste|namaskar|नमस्ते|हाय|हेलो|हैलो)$/i;
+export const GREETING = /^(hi+|hey+|hello+|hlo|how are you|kaise ho|namaste|namaskar|नमस्ते|हाय|हेलो|हैलो)$/i;

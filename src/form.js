@@ -130,4 +130,18 @@ export function createForm() {
     if (box) { box.checked = true; if (!form.hidden) show(0, false); }
   }));
   show(0, false);
+
+  return {
+    // The chatbot hands over what it already asked. Returns the element to scroll to.
+    prefill({ services, type, footage }) {
+      if (form.hidden) { done.hidden = true; form.hidden = false; }
+      form.querySelectorAll('[name=services]').forEach((el) => { el.checked = services.includes(el.value); });
+      for (const [name, value] of [['type', type], ['footage', footage]]) form.querySelectorAll(`[name=${name}]`).forEach((el) => { el.checked = el.value === value; });
+      form.querySelectorAll('.bad').forEach((el) => el.classList.remove('bad'));
+      form.dispatchEvent(new Event('input'));
+      show(1, false);
+      return form;
+    },
+    focus() { steps[current].querySelector('.step-title').focus({ preventScroll: true }); },
+  };
 }

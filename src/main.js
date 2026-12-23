@@ -4,6 +4,7 @@ import { createLayers } from './layers.js';
 import { createGrade } from './grade.js';
 import { createWork } from './work.js';
 import { createForm } from './form.js';
+import { createChat } from './chat.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -20,7 +21,15 @@ video.src = phone ? './media/reel-sm.mp4' : './media/reel.mp4';
 
 const lenis = still ? null : new Lenis({ lerp: 0.11, anchors: { offset: 0 } });
 
-createForm();
+const enquiry = createForm();
+const goTo = (to, then) => {
+  const el = typeof to === 'string' ? $(to) : to;
+  const top = el.getBoundingClientRect().top + scrollY - (to === '#work' ? 0 : 90);
+  if (lenis) return lenis.scrollTo(top, { duration: 1.6, onComplete: then });
+  scrollTo({ top });
+  then?.();
+};
+const chat = createChat({ still, goTo, form: enquiry });
 createGrade($('.wipe'), still);
 const layersEl = $('.layers'), layers = createLayers(layersEl, still);
 const contactEl = $('.contact');
@@ -28,7 +37,7 @@ const workEl = $('.work'), work = createWork(workEl, still);
 
 // Everything below the opening arrives with a movement of its own.
 if (!still) {
-  const parts = '.fit:not(.hero h1), .crafts li, .wipe, .grade-note, .tabs, .drum, .now, .shoot-text p, .shoot-text .btn, .contact-aside li, .contact-note, form, .foot-mail, .social li';
+  const parts = '.fit:not(.hero h1), .crafts li, .wipe, .grade-note, .tabs, .drum, .now, .shoot-text p, .shoot-text .btn, .contact-aside li, .contact-note, #enquiry-form, .foot-mail, .social li';
   const enter = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } }), { rootMargin: '0px 0px -2% 0px' });
   document.querySelectorAll(parts).forEach((el) => {
     el.classList.add('enter');
@@ -122,7 +131,8 @@ function frame(now) {
   if (sr.bottom > 40 && p > (stage ? 0.71 : 0.94)) tone = 'dark';
   if (header.dataset.tone !== tone) header.dataset.tone = tone;
   // What the menu is sitting on decides its backing.
-  const onForm = contactEl.getBoundingClientRect().top < 40;
+  const formTop = contactEl.getBoundingClientRect().top, onForm = formTop < 40;
+  chat.place(scrollY > innerHeight * 0.45 && formTop > innerHeight * 0.5);
   const over = tone === 'dark' && sr.bottom <= 40 && !(onForm && innerWidth > 860) ? 'dark' : onForm ? 'contact' : sr.bottom > 40 ? (p < 0.12 ? 'stage' : 'none') : 'none';
   if (header.dataset.over !== over) header.dataset.over = over;
 }

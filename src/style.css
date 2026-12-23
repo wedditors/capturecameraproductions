@@ -167,7 +167,7 @@ html:not(.ready) .hero h1:not(.measuring) .line { font-stretch: 50% !important; 
 .contact-aside li a { display: inline-block; padding: 7px 0; overflow-wrap: anywhere; }
 .contact-form { padding: clamp(88px, 13vh, 130px) clamp(18px, 4.4vw, 72px) 72px; }
 .contact-note { max-width: 27em; margin: 0 auto 30px; text-align: center; font-size: 19px; text-wrap: balance; }
-form, .handoff { position: relative; max-width: 620px; margin: auto; background: var(--paper); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px rgb(20 40 38 / .38); scroll-margin-top: 90px; }
+#enquiry-form, .handoff { position: relative; max-width: 620px; margin: auto; background: var(--paper); border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px rgb(20 40 38 / .38); scroll-margin-top: 90px; }
 .progress { height: 5px; background: #cfd4d3; }
 .progress span { display: block; height: 100%; background: var(--red); transform: scaleX(.2); transform-origin: 0 0; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .trap { position: absolute; left: -9999px; }
@@ -201,6 +201,39 @@ form, .handoff { position: relative; max-width: 620px; margin: auto; background:
 .handoff p { margin: 14px 0 26px; text-wrap: balance; }
 .handoff .row { justify-content: center; }
 .handoff .link { margin-top: 14px; }
+
+/* Chatbot */
+.chat { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 30; }
+.chat-open { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font-weight: 550; box-shadow: 0 14px 34px -10px rgb(0 0 0 / .6); transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s, background .2s, color .2s; }
+.chat-open svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.chat.is-away .chat-open, .chat.is-open .chat-open { transform: translateY(26px) scale(.7); opacity: 0; visibility: hidden; transition: transform .3s, opacity .3s, visibility 0s .3s; }
+.chat-panel { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; width: 392px; height: min(620px, 100vh - 110px); height: min(620px, 100svh - 110px); border-radius: 28px; background: var(--paper); color: #000; overflow: hidden; outline: none; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .75); transform-origin: 88% 100%; transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
+.chat:not(.is-open) .chat-panel { transform: translateY(30px) scale(.82); opacity: 0; visibility: hidden; transition: transform .3s, opacity .25s, visibility 0s .3s; }
+.chat-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 22px; background: #000; color: #fff; }
+.chat-top p { font: 560 24px/1 var(--display); letter-spacing: -.01em; }
+.chat-close { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; transition: color .2s; }
+.chat-close svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.chat-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 22px 14px; }
+.chat-log { display: grid; gap: 10px; justify-items: start; }
+.chat-log > * { animation: chat-in .45s cubic-bezier(.2, .8, .2, 1); }
+.chat-bot { max-width: 30ch; }
+.chat-me { justify-self: end; max-width: 82%; margin: 8px 0; padding: 9px 16px; border-radius: 20px 20px 4px; background: #000; color: #fff; overflow-wrap: anywhere; }
+.chat-mail { padding: 6px 0; color: #000; font-weight: 600; }
+.chat-dots { display: flex; gap: 6px; height: 1.5em; align-items: center; }
+.chat-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: chat-dot .9s infinite alternate; }
+.chat-dots i:nth-child(2) { animation-delay: .18s; }
+.chat-dots i:nth-child(3) { animation-delay: .36s; }
+.chat-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chat-pick { min-height: 44px; padding: 6px 16px; border: 1px solid #a9b0ae; border-radius: 999px; background: none; color: #000; text-align: left; transition: background .15s, color .15s, border-color .15s; animation: chat-in .45s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--n, 0) * 45ms); }
+.chat-pick[aria-pressed=true], .chat-go { background: var(--red); border-color: var(--red); color: #fff; font-weight: 550; }
+.chat-next { background: #000; border-color: #000; color: #fff; font-weight: 550; }
+.chat-pick:disabled { background: #cfd4d3; border-color: #cfd4d3; color: #474c4b; cursor: default; }
+.chat-write { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid #cfd4d3; }
+.chat-write input { flex: 1; min-height: 48px; padding: 0 16px; border: 1px solid #8d9492; border-radius: 999px; background: #fff; }
+.chat-write input::placeholder { color: #6a706e; }
+.chat-write .round { width: 48px; height: 48px; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes chat-dot { from { opacity: .25; } to { transform: translateY(-4px); } }
 
 /* Footer */
 .foot { background: #000; color: #fff; padding: clamp(56px, 9vh, 110px) var(--gut) 26px; overflow: hidden; }
@@ -263,14 +296,25 @@ form, .handoff { position: relative; max-width: 620px; margin: auto; background:
   .fields { grid-template-columns: minmax(0, 1fr); }
   .handoff .btn { width: 100%; }
 }
+@media (max-width: 560px) {
+  .chat-open { width: 56px; padding: 0; }
+  .chat-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chat-panel { width: calc(100vw - 20px); right: -8px; bottom: -8px; height: min(600px, 100vh - 96px); height: min(600px, 100svh - 96px); border-radius: 24px; }
+}
 @media (max-width: 380px) {
   .logo { width: 128px; }
   .btn-small { padding: 0 15px; font-size: 15px; }
   .hero-side .btn { padding: 0 20px; }
   .hero-side .row { gap: 6px 18px; }
+  .chat { right: 12px; bottom: 12px; }
+  .chat-open { width: 50px; min-height: 50px; }
+  .chat-panel { right: -2px; bottom: -2px; }
 }
 /* A phone held sideways: two columns, everything smaller */
 @media (max-height: 500px) and (min-width: 560px) {
+  .chat { bottom: 12px; }
+  .chat-panel { width: 440px; height: calc(100vh - 24px); height: calc(100svh - 24px); }
+  .chat-top { padding-block: 0; }
   .hero { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; bottom: 16px; }
   .hero h1 { font-size: calc((92vw - 348px) * .142); }
   .hero-side p { font-size: 14px; line-height: 1.35; margin-bottom: 6px; }
@@ -313,6 +357,11 @@ form, .handoff { position: relative; max-width: 620px; margin: auto; background:
   .round:hover { background: var(--red); border-color: var(--red); color: #fff; }
   .round-solid:hover { background: #000; border-color: #000; }
   .reel-play:hover .reel-ball { transform: scale(1.08); }
+  .chat-open:hover { background: #fff; color: var(--red); }
+  .chat-close:hover { color: var(--red); }
+  .chat-pick:not(:disabled):hover { border-color: var(--red); color: var(--red); }
+  .chat-next:not(:disabled):hover { background: var(--red); color: #fff; }
+  .chat-pick[aria-pressed=true]:hover, .chat-go:not(:disabled):hover { background: #000; border-color: #000; color: #fff; }
   .social a:hover { background: #fff; color: var(--red); transform: translateY(-5px); }
   .pill input:hover + span { border-color: var(--red); color: var(--red); }
   .pill input:checked:hover + span { color: #fff; }
@@ -337,7 +386,7 @@ form.enter:not(.in) { transform: perspective(1200px) translateY(70px) rotateX(-1
 .still .reel { position: relative; padding: 60px 0; background: #000; }
 .still .layers-pin, .still .work-pin, .still .shoot-pin { position: relative; }
 .still .work, .still .shoot { height: auto; }
-.still *, .still *::before, .still *::after { transition: none !important; }
+.still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
 .no-gl .stage-pin { background: var(--cyc) url("/media/reel.webp") top / 100% 55% no-repeat; }
 .no-gl .beat:nth-child(3) { color: #000; }
 .no-gl .reel { background: #000; }

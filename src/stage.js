@@ -178,7 +178,7 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
   const sun = new THREE.DirectionalLight(0xffffff, 1.8);
   sun.position.set(-4, 14, 7);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(Math.min(innerWidth, innerHeight) < 600 ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -14, near: 1, far: 40 });
   sun.shadow.radius = 7;
   sun.shadow.bias = -0.0008;
@@ -259,8 +259,9 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
   scene.add(screen);
   video.addEventListener('playing', () => { screen.material.uniforms.uMap.value = reelTex; }, { once: true });
 
+  const headline = canvas.parentElement.querySelector('h1');
   let slow = false, slowFrames = 0;
-  let W = 1, H = 1, tall = false, screenAspect = REEL_ASPECT, dirty = true;
+  let rise = 0, W = 1, H = 1, tall = false, screenAspect = REEL_ASPECT, dirty = true;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), look = new THREE.Vector3(), q1 = new THREE.Quaternion(), e1 = new THREE.Euler();
   const FRONT = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), home = new THREE.Vector3(), homeQ = new THREE.Quaternion(), spin = new THREE.Quaternion();
@@ -270,6 +271,8 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
     if (!r.width || !r.height) return;
     W = r.width; H = r.height;
     tall = W / H < 0.85;
+    // On phones the ribbon always clears the headline, however tall the copy is.
+    rise = tall ? Math.max(0, 0.57 - (headline.getBoundingClientRect().top - r.top) / H) * 5.9 : H < 500 ? 0.45 : 0;
     renderer.setPixelRatio(Math.min(devicePixelRatio, slow ? 1 : tall ? 2 : 1.75));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
@@ -349,7 +352,7 @@ export function createStage({ canvas, video, dot, dotEnd, button }) {
       const u = (c.i + drift) % N, angle = spiral.start - u * step, turns = (spiral.start - angle) / (2 * Math.PI);
       home.set(Math.sin(angle) * R, spiral.pitch * (turns + spiral.lift * turns * turns), // climbs faster as it goes, clear of the menu
         Math.cos(angle) * R).applyQuaternion(spin);
-      home.x += spiral.x; home.y += spiral.y; home.z += spiral.z;
+      home.x += spiral.x; home.y += spiral.y + rise; home.z += spiral.z;
       homeQ.setFromAxisAngle(UP, angle).premultiply(spin);
       const ends = ease(clamp(u / 0.9)) * ease(clamp((N - u) / 0.9));
       o.position.lerpVectors(home, c.slot, a);

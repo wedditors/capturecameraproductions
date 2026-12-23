@@ -13,7 +13,10 @@ root.classList.toggle('still', still);
 
 const stageEl = $('.stage'), hero = $('.hero'), beats = [...document.querySelectorAll('.beat')];
 const reel = $('.reel'), video = $('.reel-video'), playBtn = $('.reel-play'), header = $('.bar');
-video.src = innerWidth < 760 ? './media/reel-sm.mp4' : './media/reel.mp4';
+// Phones only fetch the showreel once someone starts scrolling towards it.
+const phone = Math.min(innerWidth, innerHeight) < 600;
+if (phone) video.preload = 'none';
+video.src = phone ? './media/reel-sm.mp4' : './media/reel.mp4';
 
 const lenis = still ? null : new Lenis({ lerp: 0.11, anchors: { offset: 0 } });
 
@@ -72,6 +75,7 @@ function frame(now) {
       const on = p > 0.94;
       reel.classList.toggle('on', on);
       playBtn.tabIndex = on ? 0 : -1;
+      if (p > 0.15 && video.preload !== 'auto') video.preload = 'auto';
       setVideo(p > 0.6);
     } else setVideo(false);
     if (stage && (!still || stage.dirty)) stage.render(p, dt, still);
@@ -91,7 +95,8 @@ function frame(now) {
   if (sr.bottom > 40 && p > (stage ? 0.71 : 0.94)) tone = 'dark';
   if (header.dataset.tone !== tone) header.dataset.tone = tone;
   // What the menu is sitting on decides its backing.
-  const over = contactEl.getBoundingClientRect().top < 40 ? 'contact' : sr.bottom > 40 ? (p < 0.12 ? 'stage' : 'none') : tone === 'light' ? 'suite' : 'none';
+  const onForm = contactEl.getBoundingClientRect().top < 40;
+  const over = tone === 'dark' && sr.bottom <= 40 && !(onForm && innerWidth > 860) ? 'dark' : onForm ? 'contact' : sr.bottom > 40 ? (p < 0.12 ? 'stage' : 'none') : tone === 'light' ? 'suite' : 'none';
   if (header.dataset.over !== over) header.dataset.over = over;
 }
 

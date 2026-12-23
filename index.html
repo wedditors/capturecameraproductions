@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capture Camera Productions | Video editing and post-production</title>
+<meta name="description" content="Post-production studio for commercials, brand films, events, resorts and 3D product videos. Editing, colour, sound, graphics and 3D animation, with a crew to shoot it when you need one.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dfe3e2">
+<link rel="canonical" href="https://www.capturecamera.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Capture Camera Productions">
+<meta property="og:description" content="Films are made in the edit. Editing, colour, sound, graphics and 3D animation for brands.">
+<meta property="og:image" content="https://www.capturecamera.com/media/og.jpg">
+<meta property="og:url" content="https://www.capturecamera.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Capture Camera Productions","url":"https://www.capturecamera.com/","email":"contact@capturecamera.com","telephone":["+91 9329911533","+91 8700709969"],"address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"sameAs":["https://instagram.com/thecapturecamera","https://www.facebook.com/capturecameraofficial"]}
+</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" data-tone="light">
+  <a class="logo" href="#top" aria-label="Capture Camera Productions, back to top"><span class="logo-ink"></span><span class="logo-dot"></span></a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#shoot">Shoots</a>
+    <a class="btn btn-small" href="#contact">Start a project</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- One pinned scene: scattered footage, the timeline, then the finished reel -->
+  <section class="stage" id="top" data-tone="light">
+    <div class="stage-pin">
+      <canvas class="stage-gl" aria-hidden="true"></canvas>
+
+      <div class="hero">
+        <h1 class="fit" data-fit>
+          <span class="line">Films are made</span>
+          <span class="line">in the edit<span class="dot"><span class="vh">.</span></span></span>
+        </h1>
+        <div class="hero-side">
+          <p>Capture Camera is a post-production studio. We cut, grade, mix and animate films for brands, and we can shoot them too.</p>
+          <div class="row">
+            <a class="btn" href="#contact">Start a project</a>
+            <a class="link" href="#work">See the work</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="beats">
+        <p class="beat">First we watch everything you shot.</p>
+        <p class="beat">Then we cut, grade and mix.</p>
+        <p class="beat">What’s left is the film<span class="dot dot-end"><span class="vh">.</span></span></p>
+      </div>
+
+      <div class="reel">
+        <video class="reel-video" muted loop playsinline preload="metadata" poster="./media/reel.webp" aria-label="Capture Camera showreel"></video>
+        <button class="reel-play" type="button" aria-pressed="false">
+          <span class="reel-ball"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-stop" d="M7 6h3.6v12H7zM13.4 6H17v12h-3.6z"/></svg></span>
+          <span class="reel-label">Play with sound</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="layers" id="services" data-tone="light">
+    <div class="layers-pin">
+      <div class="layers-text">
+        <h2 class="fit" data-fit><span class="line">What goes into</span><span class="line">a finished frame</span></h2>
+        <ol class="crafts">
+          <li><button type="button">Edit</button><p>Selects, structure and pace. We cut for the message first, then for the music.</p></li>
+          <li><button type="button">Colour</button><p>Cameras matched, skin kept natural, one look from the first shot to the last.</p></li>
+          <li><button type="button">Sound</button><p>Clean dialogue, music and effects, mixed to work on a phone as well as in a room.</p></li>
+          <li><button type="button">Titles and graphics</button><p>Names, product callouts, captions and logo animation in your brand’s style.</p></li>
+          <li><button type="button">3D animation</button><p>Products modelled, lit and animated for the shots a camera can’t get.</p></li>
+        </ol>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="stack">
+          <div class="pane pane-raw"><img src="./media/coffee.webp" alt="" loading="lazy"></div>
+          <div class="pane pane-grade"><img src="./media/coffee.webp" alt="" loading="lazy"></div>
+          <div class="pane pane-sound"><canvas></canvas></div>
+          <div class="pane pane-title"><span>Cafe Coffee</span><i></i></div>
+          <div class="pane pane-3d"><canvas></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grade" data-tone="light">
+    <h2 class="fit" data-fit><span class="line">Drag the line</span><span class="line">to grade the shot</span></h2>
+    <div class="wipe" style="--x:50%">
+      <canvas width="1280" height="720" role="img" aria-label="Interview footage, graded on the left of the line and ungraded on the right"></canvas>
+      <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Move the grade across the shot">
+      <span class="wipe-line" aria-hidden="true"><b></b></span>
+    </div>
+    <p class="grade-note">From our Fitness Talk series. To the right of the line is the footage as the camera recorded it. To the left is our grade.</p>
+  </section>
+
+  <section class="work" id="work" data-tone="dark">
+    <div class="work-head">
+      <h2 class="fit" data-fit><span class="line">Spin through</span><span class="line">the work</span></h2>
+      <div class="tabs" role="group" aria-label="Filter films by category"></div>
+    </div>
+    <div class="drum" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Films. Use the left and right arrow keys to spin, Enter to watch.">
+      <div class="drum-ring"></div>
+    </div>
+    <div class="now">
+      <button class="round" type="button" data-spin="-1" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <div class="now-title" aria-live="polite"><strong></strong><span></span></div>
+      <button class="round" type="button" data-spin="1" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button class="btn btn-light now-watch" type="button">Watch this film</button>
+    </div>
+  </section>
+
+  <section class="shoot" id="shoot" data-tone="dark">
+    <img src="./media/projector.webp" alt="A film projector throwing light across a dark room" loading="lazy">
+    <div class="shoot-text">
+      <h2 class="fit" data-fit><span class="line">Not filmed yet?</span><span class="line">We shoot too</span></h2>
+      <p>Our crew films commercials, promos, interviews, documentaries, music videos, products, fashion, resorts and events. The same studio then takes the footage into the edit, so nothing gets lost in the handover.</p>
+      <a class="btn btn-light" href="#contact" data-need="Shoot and edit">Plan a shoot</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-aside" data-tone="dark">
+      <video muted loop playsinline preload="none" poster="./media/aside.webp" data-lazy="./media/aside.mp4" aria-hidden="true"></video>
+      <div>
+        <h2 class="fit" data-fit><span class="line">Send us</span><span class="line">the footage</span></h2>
+        <ul>
+          <li><a href="mailto:contact@capturecamera.com">contact@capturecamera.com</a></li>
+          <li><a href="tel:+919329911533">+91 93299 11533</a></li>
+          <li><a href="tel:+918700709969">+91 87007 09969</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact-form" data-tone="light">
+      <p class="contact-note">Five short steps. We’ll reply with the scope, a quote and a delivery date.</p>
+      <form id="enquiry-form" novalidate>
+      <noscript><p>Please turn on JavaScript to use this form, or email contact@capturecamera.com.</p></noscript>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input name="companyFax" tabindex="-1" autocomplete="off"></label></div>
+      <div class="progress" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+      <fieldset class="step" data-step="1">
+        <legend class="step-title" tabindex="-1">Your project</legend>
+        <fieldset class="choice" data-choice="services" data-choose-any>
+          <legend>What do you need? <span class="star" aria-hidden="true">*</span><small>Choose all that apply</small></legend>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="services" value="Video editing"><span>Video editing</span></label>
+            <label class="pill"><input type="checkbox" name="services" value="Colour grading"><span>Colour grading</span></label>
+            <label class="pill"><input type="checkbox" name="services" value="Sound"><span>Sound</span></label>
+            <label class="pill"><input type="checkbox" name="services" value="Titles and graphics"><span>Titles and graphics</span></label>
+            <label class="pill"><input type="checkbox" name="services" value="3D animation"><span>3D animation</span></label>
+            <label class="pill"><input type="checkbox" name="services" value="Shoot and edit"><span>Shoot and edit</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice" data-choice="type">
+          <legend>What kind of video is it? <span class="star" aria-hidden="true">*</span></legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="type" value="Commercial or promo" required><span>Commercial or promo</span></label>
+            <label class="pill"><input type="radio" name="type" value="Corporate or event"><span>Corporate or event</span></label>
+            <label class="pill"><input type="radio" name="type" value="3D product video"><span>3D product video</span></label>
+            <label class="pill"><input type="radio" name="type" value="Resort or real estate"><span>Resort or real estate</span></label>
+            <label class="pill"><input type="radio" name="type" value="E-commerce"><span>E-commerce</span></label>
+            <label class="pill"><input type="radio" name="type" value="Social reels"><span>Social reels</span></label>
+            <label class="pill"><input type="radio" name="type" value="Music video"><span>Music video</span></label>
+            <label class="pill"><input type="radio" name="type" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="step-nav"><span></span><button class="round round-solid" type="submit" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </fieldset>
+      <fieldset class="step" data-step="2" hidden disabled>
+        <legend class="step-title" tabindex="-1">Your edit</legend>
+        <fieldset class="choice" data-choice="platform" data-choose-any>
+          <legend>Which editing software should we use? <span class="star" aria-hidden="true">*</span><small>Choose all that apply</small></legend>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="platform" value="Premiere"><span>Premiere</span></label>
+            <label class="pill"><input type="checkbox" name="platform" value="Final Cut"><span>Final Cut</span></label>
+            <label class="pill"><input type="checkbox" name="platform" value="Resolve"><span>Resolve</span></label>
+            <label class="pill"><input type="checkbox" name="platform" value="Doesn’t matter"><span>Doesn’t matter</span></label>
+            <label class="pill"><input type="checkbox" name="platform" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice" data-choice="format">
+          <legend>Where will it be shown? <span class="star" aria-hidden="true">*</span></legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="format" value="Instagram and Reels" required><span>Instagram and Reels</span></label>
+            <label class="pill"><input type="radio" name="format" value="YouTube"><span>YouTube</span></label>
+            <label class="pill"><input type="radio" name="format" value="Website"><span>Website</span></label>
+            <label class="pill"><input type="radio" name="format" value="TV or cinema"><span>TV or cinema</span></label>
+            <label class="pill"><input type="radio" name="format" value="Event screen"><span>Event screen</span></label>
+            <label class="pill"><input type="radio" name="format" value="Several places"><span>Several places</span></label>
+          </div>
+        </fieldset>
+        <div class="step-nav"><button class="round" type="button" data-back aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="round round-solid" type="submit" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </fieldset>
+      <fieldset class="step" data-step="3" hidden disabled>
+        <legend class="step-title" tabindex="-1">Your footage</legend>
+        <fieldset class="choice" data-choice="footage">
+          <legend>Is the footage ready? <span class="star" aria-hidden="true">*</span></legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="footage" value="Yes, all of it" required><span>Yes, all of it</span></label>
+            <label class="pill"><input type="radio" name="footage" value="Some of it"><span>Some of it</span></label>
+            <label class="pill"><input type="radio" name="footage" value="Not filmed yet"><span>Not filmed yet</span></label>
+          </div>
+        </fieldset>
+        <div class="fields">
+          <label><span>How many videos do you need? <span class="star" aria-hidden="true">*</span></span><input type="number" name="edits" min="1" max="9999" step="1" inputmode="numeric" autocomplete="off" placeholder="1" required></label>
+          <label><span>When do you need them? <span class="star" aria-hidden="true">*</span></span><input name="deadline" maxlength="300" autocomplete="off" placeholder="A date, or “no rush”" required></label>
+        </div>
+        <div class="step-nav"><button class="round" type="button" data-back aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="round round-solid" type="submit" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </fieldset>
+      <fieldset class="step" data-step="4" hidden disabled>
+        <legend class="step-title" tabindex="-1">Your brand</legend>
+        <div class="fields">
+          <label><span>Company or brand name <span class="opt">Optional</span></span><input name="company" maxlength="180" autocomplete="organization"></label>
+          <label><span>Website <span class="opt">Optional</span></span><input name="website" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="500" autocomplete="url" placeholder="yourbrand.com"></label>
+          <label><span>Link to a video you like <span class="opt">Optional</span></span><input name="reference" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="500" autocomplete="off" placeholder="youtube.com/…"></label>
+          <label><span>Instagram handle <span class="opt">Optional</span></span><input name="instagram" maxlength="220" autocapitalize="none" spellcheck="false" placeholder="@yourbrand"></label>
+          <label class=""><span>Country <span class="star" aria-hidden="true">*</span></span><select name="country" required data-countries><option value="">Select country</option></select></label>
+          <label><span>City <span class="star" aria-hidden="true">*</span></span><input name="city" maxlength="120" autocomplete="address-level2" required></label>
+        </div>
+        <div class="step-nav"><button class="round" type="button" data-back aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="round round-solid" type="submit" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </fieldset>
+      <fieldset class="step" data-step="5" hidden disabled>
+        <legend class="step-title" tabindex="-1">Your details</legend>
+        <div class="fields">
+          <label><span>First name <span class="star" aria-hidden="true">*</span></span><input name="firstName" autocomplete="given-name" maxlength="100" required></label>
+          <label><span>Last name <span class="opt">Optional</span></span><input name="lastName" autocomplete="family-name" maxlength="100"></label>
+          <label class="wide"><span>Email address <span class="star" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourbrand.com" required></label>
+          <label class=""><span>Calling code <span class="star" aria-hidden="true">*</span></span><select name="callingCode" required data-calling><option value="">Select code</option></select></label>
+          <label><span>WhatsApp number <span class="star" aria-hidden="true">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" pattern="[0-9 ()\-]{5,24}" title="Digits only, without the country code" required></label>
+          <label class="wide"><span>How did you hear about us? <span class="opt">Optional</span></span><select name="discovery"><option value="">Select an option</option><option>Google Search</option><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>LinkedIn</option><option>YouTube</option><option>Referral</option><option>Another website</option><option>Other</option></select></label>
+          <label class="wide"><span>Anything else we should know? <span class="opt">Optional</span></span><textarea name="message" rows="3" maxlength="4000" placeholder="Length, music, brand guidelines, or anything you want to avoid."></textarea></label>
+        </div>
+        <div class="step-nav"><button class="round" type="button" data-back aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="btn" type="submit" data-submit>Finish</button></div>
+      </fieldset>
+      <p class="form-status" role="status" tabindex="-1"></p>
+      </form>
+      <div class="handoff" hidden>
+        <h3 tabindex="-1"></h3>
+        <p></p>
+        <div class="row">
+          <a class="btn" data-send="whatsapp" target="_blank" rel="noopener" href="">Send on WhatsApp</a>
+          <a class="btn btn-line" data-send="email" href="">Send by email</a>
+        </div>
+        <button class="link" type="button" data-edit>Change my answers</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-tone="light">
+  <p>© 2026 Capture Camera Productions</p>
+  <p><a href="https://instagram.com/thecapturecamera" rel="noopener" target="_blank">Instagram</a> <a href="https://www.facebook.com/capturecameraofficial" rel="noopener" target="_blank">Facebook</a> <a href="https://wa.me/919329911533" rel="noopener" target="_blank">WhatsApp</a></p>
+</footer>
+
+<dialog class="player" aria-label="Film player">
+  <button class="round player-close" type="button" aria-label="Close film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div class="player-frame"></div>
+  <p class="player-meta"><strong></strong> <a href="" target="_blank" rel="noopener">Open on YouTube</a></p>
+</dialog>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

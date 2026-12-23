@@ -29,4 +29,6 @@ To connect Google Sheets, paste an Apps Script web app URL into `ENQUIRY_ENDPOIN
 
 ## Deploy
 
-Every push to `main` builds the site and puts it on GitHub Pages (`.github/workflows/deploy.yml`). This needs one setting, once: **Settings → Pages → Source → GitHub Actions**.
+The live site is on Hostinger. Steps, current state and next steps: [HANDOFF.md](HANDOFF.md).
+
+A push to `main` also rebuilds an older copy on GitHub Pages (`.github/workflows/deploy.yml`).

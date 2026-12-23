@@ -19,16 +19,16 @@ A single-page site for Capture Camera Productions, a video studio in Delhi. It s
 | What | Where |
 | --- | --- |
 | Live site | https://punctual-green-hummingbird-25.hostingersite.com/ (Hostinger, static files) |
-| Source code | GitHub `wedditors/capturecameraproductions`. Newest code: branch `claude/magical-tesla-pcy58v`, until it is merged into `main` |
+| Source code | GitHub `wedditors/capturecameraproductions`. Newest code: branch `main` |
 | This file | Repository root, and on Hostinger next to `public_html` (not public) |
-| Old GitHub Pages copy | https://wedditors.github.io/capturecameraproductions/ Out of date. Not used |
+| Old GitHub Pages copy | https://wedditors.github.io/capturecameraproductions/ Rebuilt on every push to `main`. Not the site we show clients |
 | capturecamera.com | Still the old Wix site. DNS is at Wix, email is on Google |
 
 How to run the code and where to change text, films, video and colours: `README.md`.
 
 ## Decisions from the owner
 
-- Work goes **directly to Hostinger**. GitHub only keeps the source.
+- **Hostinger is the main place.** Every change goes live there first. GitHub keeps the source and this file.
 - **No studio phone numbers or WhatsApp links** anywhere. Only contact@capturecamera.com.
 - Contact form works like the one on wedditors.com. Google Sheets gets connected later, when asked.
 - **Do not connect capturecamera.com yet.** Asked on 24 Dec, the answer was "not now".

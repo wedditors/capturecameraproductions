@@ -26,3 +26,7 @@ npm run dev
 Five steps, modelled on the wedditors.com form. Nothing is stored yet: when someone finishes, their answers open as a ready-made WhatsApp message or email.
 
 To connect Google Sheets, paste an Apps Script web app URL into `ENQUIRY_ENDPOINT` in `src/config.js`. The form then sends each enquiry there as JSON.
+
+## Deploy
+
+Every push to `main` builds the site and puts it on GitHub Pages (`.github/workflows/deploy.yml`). This needs one setting, once: **Settings → Pages → Source → GitHub Actions**.

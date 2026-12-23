@@ -31,7 +31,7 @@ export function createLayers(root, still) {
     if (!still) show(clamp(Math.floor((q - 0.14) / 0.156), 0, 4));
     else if (active < 0) show(0);
     const gap = stack.clientWidth * 0.2;
-    stack.style.transform = `translateX(${open * (innerWidth < 861 ? 1 : 7)}%) scale(${1 - open * (innerWidth < 861 ? 0.2 : 0.27)}) rotateX(${open * 10}deg) rotateY(${open * -42}deg) rotateZ(${open * 2}deg)`;
+    stack.style.transform = `translateX(${open * (innerWidth < 861 ? 1 : 7)}%) scale(${1 - open * (innerWidth < 861 ? (innerHeight < 620 ? 0.4 : 0.2) : 0.27)}) rotateX(${open * 10}deg) rotateY(${open * -42}deg) rotateZ(${open * 2}deg)`;
     panes.forEach((p, i) => { p.style.transform = `translateZ(${((i - 2) * open * gap).toFixed(1)}px)`; });
     root.style.setProperty('--open', open.toFixed(3));
     bean(still ? 0.6 : time);
